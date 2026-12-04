@@ -2,7 +2,7 @@ extends CharacterBody2D
 const SPEED = 300.0
 
 
-func _physics_ready() -> void:
+func _ready() -> void:
 	velocity = Vector2(SPEED,1)
 	print("initial_velocity:", velocity)
 	#move_and_slide()
@@ -13,5 +13,5 @@ func _physics_process(delta: float) -> void:
 		print("old velocity: ", velocity)
 		var normal = velocity.bounce(collision.get_normal())
 		print("NORMAL2: ",normal)
-		velocity=velocity.length()*normal
+		velocity=velocity-2*(velocity*normal)*normal
 		print("new velocity: ", velocity)
