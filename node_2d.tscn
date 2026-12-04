@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://4pqund3nukl7"]
+
+[ext_resource type="Script" uid="uid://mla5dvvqffhe" path="res://node_2d2.gd" id="1_q6r6c"]
+[ext_resource type="Script" uid="uid://bss4mgihbqfdc" path="res://character_body_2d.gd" id="2_0hol4"]
+[ext_resource type="Script" uid="uid://8awwkrhw0xvk" path="res://character_body_2d2.gd" id="2_kdubu"]
+[ext_resource type="Script" uid="uid://r71f5c5egojy" path="res://icon.gd" id="3_0hol4"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="3_q6r6c"]
+[ext_resource type="Script" uid="uid://dm28cyo22gl5o" path="res://static_body_2d_2.gd" id="6_kdubu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7v2l5"]
+radius = 86.023254
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2yojm"]
+size = Vector2(120, 1112)
+
+[node name="Node2D" type="Node2D" unique_id=336510820]
+script = ExtResource("1_q6r6c")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=755671414]
+motion_mode = 1
+platform_on_leave = 1
+platform_floor_layers = 4294967294
+script = ExtResource("2_kdubu")
+
+[node name="Icon" type="Sprite2D" parent="CharacterBody2D" unique_id=127853932]
+position = Vector2(725, 285)
+texture = ExtResource("3_q6r6c")
+script = ExtResource("3_0hol4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=247758459]
+position = Vector2(725, 285)
+shape = SubResource("CircleShape2D_7v2l5")
+
+[node name="CharacterBody2D2" type="CharacterBody2D" parent="." unique_id=417149406]
+motion_mode = 1
+platform_on_leave = 1
+platform_floor_layers = 4294967294
+script = ExtResource("2_0hol4")
+
+[node name="Icon" type="Sprite2D" parent="CharacterBody2D2" unique_id=503097076]
+position = Vector2(254, 262)
+texture = ExtResource("3_q6r6c")
+script = ExtResource("3_0hol4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D2" unique_id=1033332654]
+self_modulate = Color(1, 0.5019608, 1, 1)
+position = Vector2(254, 262)
+shape = SubResource("CircleShape2D_7v2l5")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1774854378]
+position = Vector2(0, 214)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2077072085]
+shape = SubResource("RectangleShape2D_2yojm")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=2128147514]
+position = Vector2(0, 214)
+script = ExtResource("6_kdubu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1611035753]
+position = Vector2(913, 59)
+shape = SubResource("RectangleShape2D_2yojm")
