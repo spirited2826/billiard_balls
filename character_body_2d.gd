@@ -1,5 +1,5 @@
 extends CharacterBody2D
-const SPEED = 300.0
+const SPEED = 200.0
 
 
 func _ready() -> void:
@@ -11,7 +11,7 @@ func _physics_process(delta: float) -> void:
 	var collision := move_and_collide(velocity * delta)
 	if collision:
 		print("old velocity: ", velocity)
-		var normal = velocity.bounce(collision.get_normal())
-		print("NORMAL2: ",normal)
-		velocity=velocity-2*(velocity*normal)*normal
+		velocity = velocity.bounce(collision.get_normal())
+		
+		#velocity=(velocity-2*(velocity*normal)*normal)/100000
 		print("new velocity: ", velocity)
